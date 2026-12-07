@@ -26,7 +26,7 @@ specs:
   branch: main
 ```
 
-In case that your specs repo is not publicly available, additional configuration for a access token is needed.
+In case your specs repo is not publicly available, additional configuration for an access token is needed.
 First create an access token with Scope `read_repository` and Role `Reporter`.
 Then modify the `input/config.yml` as follows.
 
