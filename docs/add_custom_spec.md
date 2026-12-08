@@ -63,7 +63,7 @@ firstboot:
           secret: true
 ```
 
-Then build a new iso using this `input/config.yml` and install it in a VM as described in [Quickstart Guide](build_first_iso.md).
+Then build a new iso using this `input/config.yml` and install it in a VM as described in [Build Your First ISO](build_first_iso.md).
 When you first login into the freshly installed client, a dialog will ask you the enter your access token for the specs repository.
 It is stored to `/etc/potos/potos_specs_token.cred` and can be modified later. The specs repository's uri and branch are stored to
 `/etc/potos/config.yml` and can also be modified at a later date.
