@@ -19,7 +19,7 @@ Potos is built around four modular building blocks that separate **image creatio
 A containerized build tool (`ghcr.io/projectpotos/potos-iso-builder`) driven by a local `input/` directory (primarily `input/config.yml`).
 
 * **Purpose:** Generates the bootable Linux installation ISO.
-* **Configuration:** Defines minimal bootstrap parameters such as `client_name` and the Git pointer to your Specs Repository and the Potos Base Collection.
+* **Configuration:** Defines minimal bootstrap parameters such as the partitioning, inital passwords, localisation settings, initial installed packages, the firstboot configuration and the Git pointer to your Specs Repository and the Potos Base Collection.
 * **Execution:** The ISO-Build is run in Docker via go-task.
 
 For setup instructions, see the [Build Your First ISO](build_first_iso.md) Guide.
