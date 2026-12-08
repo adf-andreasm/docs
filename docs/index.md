@@ -16,11 +16,11 @@ Potos is built around four modular building blocks that separate **image creatio
 
 ### 1. ISO Builder
 
-A containerized build tool (`ghcr.io/projectpotos/potos-iso-builder`) driven by a local `config/` directory (primarily `config/config.yml`).
+A containerized build tool (`ghcr.io/projectpotos/potos-iso-builder`) driven by a local `input/` directory (primarily `input/config.yml`).
 
 * **Purpose:** Generates the bootable Linux installation ISO.
-* **Configuration:** Defines minimal bootstrap parameters such as `client_name`, build `environment` (`develop` vs. production), and the Git pointer to your Specs Repository.
-* **Execution:** Runs via plain Docker, Docker Compose, or GitHub Actions.
+* **Configuration:** Defines minimal bootstrap parameters such as `client_name` and the Git pointer to your Specs Repository and the Potos Base Collection.
+* **Execution:** The ISO-Build is run in Docker via go-task.
 
 For setup instructions, see the [Build Your First ISO](build_first_iso.md) Guide.
 
@@ -28,11 +28,11 @@ For setup instructions, see the [Build Your First ISO](build_first_iso.md) Guide
 
 The foundational Ansible collection containing everything Potos needs to bootstrap and manage a fleet of Linux clients.
 
-* **Purpose:** Handles the core client lifecycle, first-boot setup, and underlying `ansible-pull` management.
-* **Key components:**
-  * **`potos.base.potos_firstboot`:** Runs the interactive first-boot setup (YAD GUI dialogs, initial user/password and credential prompts, and writing `/etc/potos/specs_token`).
-  * **`potos.base.base`:** Applies the core base system configuration immediately after first boot and cleans up the initial autostart trigger.
-  * **Core Base Modules & Filters:** Provides low-level system plugins including `projectpotos.base.luks` (disk encryption), `projectpotos.base.uki_cmdline` (Unified Kernel Image command-line configuration), and `projectpotos.base.resolve_step_refs`.
+- **Purpose:** Handles the core client lifecycle, first-boot setup, and underlying `ansible-pull` management.
+- **Key components:**
+  - **`potos.base.potos_firstboot`:** Runs the interactive first-boot setup (YAD GUI dialogs, initial user/password and credential prompts, and writing `/etc/potos/specs_token`). For the full execution sequence, see [the Potos Setup Flow](setup_flow.md).
+  - **`potos.base.base`:** Applies the core base system configuration immediately after first boot and creates the scheduled triggers that regularly apply the client configuration. For details on how these periodic runs execute, see [the Potos Runtime Flow](runtime_flow.md).
+  - **Core Base Modules & Filters:** Provides low-level system plugins including `projectpotos.base.luks` (disk encryption), `projectpotos.base.uki_cmdline` (Unified Kernel Image command-line configuration), and `projectpotos.base.resolve_step_refs`.
 
 ### 3. Specs Repository
 

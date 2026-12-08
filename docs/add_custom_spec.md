@@ -10,7 +10,7 @@ There are three repositories in place that allow to manage the clients via git.
 2. [The Ansible Potos roles collection](https://github.com/projectpotos/ansible-collection-potos.roles) provides a set of Ansible roles that simplify the management of Potos Linux clients. The collection is publicly available on GitHub and can be used directly from its upstream repository.
 
 3. [The Specs repository](https://github.com/projectpotos/ansible-specs-fedora-test) contains the actual configuration and specifications for a particular Potos Linux client deployment. It is the configuration layer that connects the base collection management with the roles provided by the Potos roles collection. The specs repo can be private or public. Create and host your own copy of the example specs repository.
-  
+
 ## Extend `input/config.yml`
 Add the uri and branch for the base collection.
 
@@ -26,6 +26,7 @@ specs:
   branch: main
 ```
 
+### Specs Access Token
 In case your specs repo is not publicly available, additional configuration for an access token is needed.
 First create an access token with Scope `read_repository` and Role `Reporter`.
 
@@ -74,3 +75,8 @@ To test if everything is setup correctly, run the following Ansible pull command
 ```bash
 potos-ansible-pull -r daily -v
 ```
+
+## How Potos Uses Your Specs Repository
+
+- **Initial Bootstrapping:** To see how the ISO installer writes `/etc/potos/config.yml`, runs the first-boot dialogs to store your specs access token, and sets up the base system, see [the Potos Setup Flow](setup_flow.md).
+- **Ongoing Management:** To see how `potos-ansible-pull` and its `systemd` timer use `/etc/potos/config.yml` and your token to clone the Specs Repository, install collections, and apply roles, see [the Potos Runtime Flow](runtime_flow.md).

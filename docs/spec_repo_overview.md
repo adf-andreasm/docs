@@ -4,7 +4,7 @@ icon: custom/potos
 
 # Specs Repository Overview
 The minimal Specs Repository can be cloned from [GitHub](https://github.com/projectpotos/ansible-specs-fedora-test).
-Refer to [Add custom Specs Repository](add_custom_spec.md) for information on how  to intagrate it into the potos client.
+Refer to [Add custom Specs Repository](add_custom_spec.md) for information on how to intagrate it into the potos client.
 
 * The `runtime.yml` specifies what roles are run `hourly` and `daily` by the triggers managed by the potos base collection.
 * The file `base-requirements.yml` specifies the URI and branch of the Potos base collection.
