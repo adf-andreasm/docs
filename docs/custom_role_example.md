@@ -59,7 +59,7 @@ collections:
     type: git
     version: main
 ```
-After that the `install_packages` roll can be called from `runtime.yml`:
+After that, the `install_packages` roll can be called from `runtime.yml`:
 ```yaml
 ---
 runtypes:
