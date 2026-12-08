@@ -1,5 +1,5 @@
 ---
-icon: lucide/rocket
+icon: custom/potos
 ---
 
 # Specs Repository Overview

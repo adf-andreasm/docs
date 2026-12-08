@@ -1,4 +1,8 @@
-# Quickstart Guide
+---
+icon: custom/potos
+---
+
+# Build Your First ISO
 
 ## Install System Dependencies
 ### Installing Docker
