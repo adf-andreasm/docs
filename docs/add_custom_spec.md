@@ -68,7 +68,7 @@ Then build a new iso using this `input/config.yml` and install it in a VM as des
 When you first login into the freshly installed client, a dialog will ask you the enter your access token for the specs repository.
 The specs repository configuration is stored to `/etc/potos` in the client and can be modified at a later date.
 
-### Modify /etc/potos/config.yml directly
+### Modify `/etc/potos/config.yml` directly
 To manually configure the specs repository in an allready running client update its configuration in the `/etc/potos/config.yml` file as follows:
 ```yaml
 specs:
