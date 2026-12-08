@@ -75,6 +75,12 @@ To test the role, manually trigger a Ansible pull on the client with:
 potos-ansible-pull -r daily -v
 ```
 
+!!! note
+    This command immediately executes every role listed under `runtypes: daily` in `runtime.yml` in sequence.
+    To manually trigger the roles under `runtypes: hourly`, run `potos-ansible-pull -r hourly -v`.
+    As the names suggest, `hourly` runs every hour and `daily` runs once a day.
+    You can assign different roles to `hourly` and `daily`.
+
 ## Set Variables per Host
 Using the new role, we now can install different packages per group or by host.
 To install a different set of packages for the host `potos-test` we can overwrite the `packages_to_install` variable of `roles/install_packages/defaults/main.yml` from within our specs repository by creating the following files and folders:
