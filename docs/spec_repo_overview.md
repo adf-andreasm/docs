@@ -12,7 +12,7 @@ Refer to [Add custom Specs Repository](add_custom_spec.md) for information on ho
 
 ```yaml
 collections:
-  - name: https://github.com/projectpotos/ansible-collection-potos.roles.git
+  - name: https://github.com/projectpotos/ansible-collection-potos.roles
     type: git
     version: main
 ```

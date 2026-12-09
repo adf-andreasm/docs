@@ -6,7 +6,7 @@ icon: custom/potos
 This minimal example shows how custom roles can be integrated into a Potos client.
 
 ## Create Role Collection
-Create a public repository hosting the roles. We assume that the repo is hosted under `https://github.com/somebody/projectpotos.custom_roles.git` for this example.
+Create a public repository hosting the roles. We assume that the repo is hosted under `https://github.com/somebody/projectpotos.custom_roles` for this example.
 For demonstration purposes we will create a simple role that install thunderbird using the file structure and content as show below.
 
 ```bash
@@ -55,7 +55,7 @@ This new role can now be used by adapting the [Specs repo](spec_repo_overview.md
 First add your new collection to the `requirements.yml`:
 ```yaml
 collections:
-  - name: https://github.com/somebody/projectpotos.custom_roles.git
+  - name: https://github.com/somebody/projectpotos.custom_roles
     type: git
     version: main
 ```

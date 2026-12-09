@@ -15,14 +15,14 @@ There are three repositories in place that allow to manage the clients via git.
 Add the uri and branch for the base collection.
 
 ```yaml
-collection_source: git+https://github.com/projectpotos/ansible-collection-potos.base.git,main
+collection_source: git+https://github.com/projectpotos/ansible-collection-potos.base,main
 ```
 
 Modify the specs repository information by adding the uri and branch for your copy of the specs repository.
 
 ```yaml
 specs:
-  url: https://git.your-organisation.com/something/specs-repo.git
+  url: https://git.your-organisation.com/something/specs-repo
   branch: main
 ```
 
@@ -72,7 +72,7 @@ The specs repository configuration is stored to `/etc/potos` in the client and c
 To manually configure the specs repository in an allready running client update its configuration in the `/etc/potos/config.yml` file as follows:
 ```yaml
 specs:
-  url: https://git.your-organisation.com/something/specs-repo.git
+  url: https://git.your-organisation.com/something/specs-repo
   branch: main
 ```
 #### Specs Access Token

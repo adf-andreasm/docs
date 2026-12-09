@@ -23,7 +23,7 @@ This is only needed for bootstrapping and testing the ISO installation in a VM
 
 ## Clone Project
 ```bash
-git clone https://github.com/projectpotos/potos-iso-builder.git
+git clone https://github.com/projectpotos/potos-iso-builder
 ```
 ```bash
 cd potos-iso-builder
